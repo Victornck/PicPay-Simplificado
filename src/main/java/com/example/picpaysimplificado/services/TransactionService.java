@@ -25,7 +25,9 @@ public class TransactionService {
     @Autowired
     private RestTemplate restTemplate;
 
-    public void createTransaction(TransactionDTO transaction) throws Exception{
+    private NotificationService notificationService;
+
+    public Transaction createTransaction(TransactionDTO transaction) throws Exception{
         User sender = this.userService.findUserById(transaction.senderID());
         User receiver = this.userService.findUserById(transaction.recieverID());
 
@@ -48,6 +50,11 @@ public class TransactionService {
         this.repository.save(newtransaction);
         this.userService.saveUser(sender);
         this.userService.saveUser(receiver);
+        this.notificationService.sendNotification(sender, "Transação Realizada!");
+        this.notificationService.sendNotification(receiver, "Transação Recebida!");
+
+
+        return newtransaction;
 
 
 

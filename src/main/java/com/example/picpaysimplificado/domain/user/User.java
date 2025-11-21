@@ -38,6 +38,7 @@ public class User {
         this.firstName = data.firstname();
         this.lastName = data.lastname();
         this.balance = data.balance();
+        this.document = data.document();
         this.userType = data.Usertype();
     }
 
