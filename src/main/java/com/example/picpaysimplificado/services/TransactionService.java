@@ -30,7 +30,7 @@ public class TransactionService {
 
     public Transaction createTransaction(TransactionDTO transaction) throws Exception{
         User sender = this.userService.findUserById(transaction.senderID());
-        User receiver = this.userService.findUserById(transaction.recieverID());
+        User receiver = this.userService.findUserById(transaction.receiverID());
 
         userService.validateTransaction(sender, transaction.value());
 
@@ -62,14 +62,20 @@ public class TransactionService {
     }
 
     public boolean authorizedTransaction(User sender, BigDecimal value){
-       ResponseEntity<Map> autorizedResponse = restTemplate.getForEntity("https://util.devi.tools/api/v2/authorize", Map.class);
+        ResponseEntity<Map> autorizedResponse =
+                restTemplate.getForEntity("https://util.devi.tools/api/v2/authorize", Map.class);
 
-               if(autorizedResponse.getStatusCode() == HttpStatus.OK){
-                   String message = (String) autorizedResponse.getBody().get("message");
-                   return "Autorizado".equalsIgnoreCase(message);
+        if (autorizedResponse.getStatusCode() == HttpStatus.OK) {
 
-               } else return false;
+            Map body = autorizedResponse.getBody();
+            Map data = (Map) body.get("data");
 
+            Boolean autorizado = (Boolean) data.get("authorization");
+
+            return autorizado != null && autorizado;
+        }
+        else return false;
     }
+
 
 }
