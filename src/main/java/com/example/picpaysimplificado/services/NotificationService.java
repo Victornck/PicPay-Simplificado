@@ -19,7 +19,7 @@ public class NotificationService {
 
        ResponseEntity<String> notificationResponse = restTemplate.postForEntity("https://util.devi.tools/api/v1/notify", notificationRequest, String.class);
 
-       if (!(notificationResponse.getStatusCode() == HttpStatus.OK)){
+       if ((notificationResponse.getStatusCode() == HttpStatus.OK)){
            System.out.println("Error ao enviar notificação!");
            throw new Exception("Notificação fora do Ar!");
        }
