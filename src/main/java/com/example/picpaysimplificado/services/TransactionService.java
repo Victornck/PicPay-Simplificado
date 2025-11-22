@@ -25,6 +25,7 @@ public class TransactionService {
     @Autowired
     private RestTemplate restTemplate;
 
+    @Autowired
     private NotificationService notificationService;
 
     public Transaction createTransaction(TransactionDTO transaction) throws Exception{
